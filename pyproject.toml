@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "credit-risk-scoring"
+version = "1.0.0"
+description = "Gradient boosting credit risk classifier with SHAP explainability"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "xgboost>=2.0",
+    "scikit-learn>=1.4",
+    "shap>=0.44",
+    "optuna>=3.6",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "PyYAML>=6.0",
+    "joblib>=1.4",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-cov>=5.0",
+    "jupytext>=1.16",
+    "jupyterlab>=4.2",
+    "ipykernel>=6.29",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=src/credit_risk --cov-report=term-missing -q"
+
+[tool.coverage.run]
+source = ["src/credit_risk"]

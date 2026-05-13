@@ -1,0 +1,44 @@
+data:
+  raw_path: data/raw/training.csv
+  processed_train: data/processed/train.parquet
+  processed_test: data/processed/test.parquet
+  test_size: 0.2
+  random_state: 42
+
+features:
+  target_col: default
+  categorical_cols: []
+  drop_cols: []
+  winsorize_upper: 0.99       # clip features at this percentile
+  income_missing_fill: median
+  dependents_missing_fill: median
+
+model:
+  random_state: 42
+  cv_folds: 5
+  calibrate: true             # isotonic regression calibration
+  model_path: models/xgb_credit_risk.joblib
+
+tuning:
+  n_trials: 50
+  timeout_seconds: 600
+  metric: roc_auc
+  direction: maximize
+  study_name: credit_risk_xgb
+
+xgb_defaults:                 # fallback if tuning is skipped
+  n_estimators: 500
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 5
+  reg_alpha: 0.1
+  reg_lambda: 1.0
+  tree_method: hist
+  eval_metric: auc
+
+reporting:
+  figures_dir: reports/figures
+  top_n_features: 15
+  shap_sample_size: 2000      # rows used for SHAP summary plots

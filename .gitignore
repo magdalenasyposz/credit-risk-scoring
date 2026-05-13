@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+
+# Data (never commit raw data)
+data/raw/*.csv
+data/raw/*.xls*
+data/processed/
+*.parquet
+
+# Models
+models/
+*.joblib
+*.pkl
+
+# Notebooks output (keep source, not executed)
+notebooks/*.ipynb
+!notebooks/analysis.ipynb
+
+# Reports (generated artefacts)
+reports/figures/*.png
+reports/figures/*.pdf
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Optuna
+optuna.db
+*.db
